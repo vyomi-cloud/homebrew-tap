@@ -14,10 +14,10 @@
 class Vyomi < Formula
   desc "Local multi-cloud simulator (AWS/GCP/Azure) with real backends"
   homepage "https://vyomi.cloud"
-  url "https://github.com/vyomi-cloud/appliance/releases/download/v4.1.1/vyomi-4.1.1.tar.gz"
-  sha256 "1f6df12f6be334eeff66549f4b54faf9f6c95a4628bd986e6f86065a0063b3b8"
+  url "https://github.com/vyomi-cloud/appliance/releases/download/v4.1.2/vyomi-4.1.2.tar.gz"
+  sha256 "fc09ca1af26b866a26078a10dff4017627e3e5964b17118c5f0f18ae239abf74"
   license :cannot_represent  # BSL 1.1 — not in SPDX simple form
-  version "4.1.1"
+  version "4.1.2"
 
   # v2.0.1 — the launcher uses socat to forward 127.0.0.1:{9000,9443} →
   # VM_IP:{9000,9443} so users always hit https://localhost:9443/ (which

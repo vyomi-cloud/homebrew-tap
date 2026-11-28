@@ -13,10 +13,10 @@
 class VyomiDocker < Formula
   desc "Vyomi (Docker) — Free/Lite/Pro: docker compose up, no Multipass"
   homepage "https://vyomi.cloud"
-  url "https://github.com/vyomi-cloud/appliance/releases/download/v4.1.1/vyomi-4.1.1.tar.gz"
-  sha256 "1f6df12f6be334eeff66549f4b54faf9f6c95a4628bd986e6f86065a0063b3b8"
+  url "https://github.com/vyomi-cloud/appliance/releases/download/v4.1.2/vyomi-4.1.2.tar.gz"
+  sha256 "fc09ca1af26b866a26078a10dff4017627e3e5964b17118c5f0f18ae239abf74"
   license :cannot_represent  # BSL 1.1 — not in SPDX simple form
-  version "4.1.1"
+  version "4.1.2"
 
   # No `conflicts_with "cloud-learn"`: that name is an alias of the `vyomi`
   # formula, and checking it makes Homebrew load a second formula from this
@@ -30,10 +30,6 @@ class VyomiDocker < Formula
     # share/ layout works without extra config.
     bin.install "packaging/docker/vyomi" => "vyomi"
     (share/"vyomi-docker").install "docker-compose.cloudlite.yml"
-    # `vyomi mcp` (MCP server for AI coding agents): compiled per OS/arch by
-    # release.yml into packaging/docker/mcp/<os>-<arch>/vyomi-mcp. The wrapper
-    # picks the right one at runtime. Absent from tarballs older than v3.0.46.
-    (share/"vyomi-docker").install "packaging/docker/mcp" if File.directory?("packaging/docker/mcp")
   end
 
   def caveats
@@ -46,7 +42,7 @@ class VyomiDocker < Formula
         vyomi down
 
       AI coding agents (Claude Code):
-        claude mcp add --scope user vyomi -- vyomi mcp
+        claude mcp add --scope user vyomi -- vyomi-tunnel mcp
 
       Free/Lite = full API/SDK conformance (no compute); Pro unlocks EC2-on-Docker
       with SSH. For real VMs (Max tier), use the `vyomi` formula.
