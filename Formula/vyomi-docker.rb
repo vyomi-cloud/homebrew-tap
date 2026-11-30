@@ -13,10 +13,10 @@
 class VyomiDocker < Formula
   desc "Vyomi (Docker) — Free/Lite/Pro: docker compose up, no Multipass"
   homepage "https://vyomi.cloud"
-  url "https://github.com/vyomi-cloud/appliance/releases/download/v4.1.4/vyomi-4.1.4.tar.gz"
-  sha256 "e8a98f1788ad3a831d1d13c87fa1be5437a9395b0b94f0321f7fd99efed7a046"
+  url "https://github.com/vyomi-cloud/appliance/releases/download/v4.1.5/vyomi-4.1.5.tar.gz"
+  sha256 "030332b3bebc07014cb43973943abadb6c3da366831ad89b03f54248082a4ce4"
   license :cannot_represent  # BSL 1.1 — not in SPDX simple form
-  version "4.1.4"
+  version "4.1.5"
 
   # No `conflicts_with "cloud-learn"`: that name is an alias of the `vyomi`
   # formula, and checking it makes Homebrew load a second formula from this
